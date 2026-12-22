@@ -43,6 +43,9 @@ details{border-block:1px solid #c4c6b9;padding:14px 0}
 summary{font-weight:650;cursor:pointer}
 details p{margin-top:12px}
 h3{font-size:16px;margin:22px 0 8px}#hashes p{font-weight:600}code{display:block;font-weight:400;overflow-wrap:anywhere;font-size:13px}
+.project{margin-top:25px;padding-bottom:22px;border-bottom:1px solid #c4c6b9}
+.project a{font-size:18px}
+.project p{margin-top:6px;font-size:15px;color:#47534e}
 footer{font-size:13px;color:#59615e;margin-top:26px}
 footer a{white-space:nowrap}
 @media(max-width:640px){main{padding:0 17px 24px}.hero{padding:30px 0 24px}.panel{padding:10px}#zone{padding:22px 10px}h2{font-size:21px}.row{gap:6px}.row b{min-width:69px}.row span{font-size:13px}.privacy{margin:12px 5px 4px}footer{flex-wrap:wrap}.tag{font-size:clamp(12px,3.4vw,15px);margin-top:12px}h1{font-size:clamp(40px,13vw,72px)}h1 span{font-size:clamp(16px,5vw,26px)}}
@@ -66,6 +69,10 @@ footer a{white-space:nowrap}
 <p class="privacy"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 018 0v3"/></svg>Your ROM stays on your device. The original file is unchanged.</p></div>
 <section><h2>Supported models</h2><div id="models"></div>
 <details><summary>Which files work?</summary><p>Use the unmodified Japanese dump of one of these models. The patcher identifies the file by its SHA-256 checksum, regardless of its name. Extract ZIP files first.</p><p>For manual patching, download the matching IPS file above and apply it once with an IPS utility.</p><h3>SHA-256 checksums for Japanese ROMs</h3><div id="hashes"></div></details></section>
+<section class="project" aria-label="Project details">
+<a href="https://github.com/no-carrier/tamagotchi-english-patches">View the project on GitHub ↗</a>
+<p>Compare Japanese and English screenshots for all three models, download the IPS patches, and see how the translations were made.</p>
+</section>
 <footer><span>Unaffiliated with Bandai.</span><a href="https://www.no-carrier.com/">NO CARRIER ↗</a></footer>
 </main>
 <script>
