@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Tamagotchi · Japanese to English ROM Patcher</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202526;--paper:#fffdf6;--jade:#00654c}
+body{margin:0;color:var(--ink);background:#f6f3e9;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{max-width:848px;margin:auto;padding:0 28px 40px}
+footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tag{font:700 13px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.hero{padding:48px 0 32px;text-align:center}
+h1,h2,p{margin:0}
+h1{font-size:clamp(48px,9vw,84px);letter-spacing:-.06em;line-height:1.08;font-weight:850;color:var(--jade)}
+h1 span{display:block;margin-top:10px;color:var(--ink);font-size:clamp(18px,3.6vw,31px);font-weight:720;line-height:1.2;letter-spacing:-.036em;text-wrap:balance}
+.tag{margin-top:15px;font-size:16px;letter-spacing:.035em}
+.tag b{color:var(--jade);margin:0 .42em}
+.panel{border:2px solid;border-radius:20px;background:var(--paper);padding:16px;box-shadow:4px 5px var(--ink)}
+#zone{padding:29px 12px 27px;background:radial-gradient(#bbd9cd 0.7px,transparent .85px) 0 0/8px 8px,#e3f5ea;border-radius:10px;border:2px dashed #548472;text-align:center;overflow-wrap:anywhere}
+#zone.over{background:#b6ffd6;border-style:solid}
+#zone.bad{background:#ffe7d8;border-color:#ad401f}
+h2{font-size:25px;letter-spacing:-.03em;line-height:1.25}
+#description{margin:7px auto 20px;max-width:535px}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;border:2px solid var(--ink);background:var(--ink);color:white;border-radius:10px;cursor:pointer;padding:12px 23px;line-height:1.35;font-family:inherit;font-weight:700;font-size:16px;text-decoration:none;min-height:50px}
+button:hover,.btn:hover{background:var(--jade)}
+button:disabled{opacity:.65}
+[hidden]{display:none!important}
+:focus-visible{outline:4px solid #9964e9;outline-offset:4px}
+#reset{background:none;color:var(--ink);border:0;text-decoration:underline;padding:8px 12px}
+.privacy{text-align:center;font-size:14px;margin:16px 0 0;color:#41504b}
+.privacy svg{vertical-align:-3px;margin-right:5px}
+section{margin-top:34px}
+section h2{font-size:21px;margin-bottom:12px}
+.row{padding:13px 0;border-top:1px solid #c4c6b9}
+.row b{min-width:100px;font-size:17px}
+.row span{flex:1;color:#47534e;font-size:14px}
+a{color:var(--jade);text-underline-offset:3px;font-weight:650}
+.row a{padding:6px 2px;font-size:14px}
+details{border-block:1px solid #c4c6b9;padding:14px 0}
+summary{font-weight:650;cursor:pointer}
+details p{margin-top:12px}
+h3{font-size:16px;margin:22px 0 8px}#hashes p{font-weight:600}code{display:block;font-weight:400;overflow-wrap:anywhere;font-size:13px}
+footer{font-size:13px;color:#59615e;margin-top:26px}
+footer a{white-space:nowrap}
+@media(max-width:640px){main{padding:0 17px 24px}.hero{padding:30px 0 24px}.panel{padding:10px}#zone{padding:22px 10px}h2{font-size:21px}.row{gap:6px}.row b{min-width:69px}.row span{font-size:13px}.privacy{margin:12px 5px 4px}footer{flex-wrap:wrap}.tag{font-size:clamp(12px,3.4vw,15px);margin-top:12px}h1{font-size:clamp(40px,13vw,72px)}h1 span{font-size:clamp(16px,5vw,26px)}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<h1>Tamagotchi<span>Japanese to English ROM Patcher</span></h1>
+<p class="tag">Morino <b>/</b> Umino <b>/</b> Angel</p>
+</div>
+<div class="panel"><div id="zone">
+<div role="status" aria-live="polite" aria-atomic="true"><h2 id="title">Drop a Japanese ROM here</h2>
+<p id="description">Choose an original 16 KB .bin file to download an English copy.</p></div>
+<input type="file" id="file" hidden>
+<button id="choose"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14V2M4 8l6-6 6 6M2 13v5h16v-5"/></svg>Choose ROM</button>
+<a class="btn" id="save" hidden>Download English ROM</a>
+<button hidden id="reset">Patch another</button>
+<noscript>Enable JavaScript to patch a file in your browser.</noscript>
+</div>
+<p class="privacy"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 018 0v3"/></svg>Your ROM stays on your device. The original file is unchanged.</p></div>
+<section><h2>Supported models</h2><div id="models"></div>
+<details><summary>Which files work?</summary><p>Use the unmodified Japanese dump of one of these models. The patcher identifies the file by its SHA-256 checksum, regardless of its name. Extract ZIP files first.</p><p>For manual patching, download the matching IPS file above and apply it once with an IPS utility.</p><h3>SHA-256 checksums for Japanese ROMs</h3><div id="hashes"></div></details></section>
+<footer><span>Unaffiliated with Bandai.</span><a href="https://www.no-carrier.com/">NO CARRIER ↗</a></footer>
+</main>
+<script>
+'use strict';
+const builds = [
+  {
+    "build": "Morino-English",
+    "source": "a956dcf287a58396f60332434184e10099e257f83610368bc8ab24d59a9d0d7e",
+    "output": "820bf91e0bbba8e5a7557f5a1957b279f9f54fe41bba5340490f130a7155db0c",
+    "patch": "904bbbf0cdb6ca0a6964d2a4e56f7bf9537fbbc99a5e9a01068d4d56bce0f334",
+    "name": "Morino",
+    "version": "Forest",
+    "data": "UEFUQ0gAEWUAAykJKgARbwAHKwktCS0JLAATtwADLQkuABO/AAMtCS8APIEAfX4JEAl+CQAJPglACT4BAAl+CQgJEAl+CQAJPAlCAXIJAAl+CUoJQgkACX4JGgFkCQAJAAl+CQQJCAkECX4BAAkACX4JQglCCUIJPAkAAQAJAAkACTwJQglCCTwJAAEACX4JBAkICRAJfgkACQABAAl+CQoJAgkACX4JCgkCAD1jAC0ACQAJTAlSCVIJMgEACUIJfglCCQAJYglSCUoBRgkACX4JUglSCUIJAAkAAQAAPhMADQ4JcAkOCQAJfgkaAWRFT0Y="
+  },
+  {
+    "build": "Umino-English",
+    "source": "9142d58924afe0e122b446c605157f5ba99826c546daf949ebc57438384f9342",
+    "output": "f7e219044a1b201126c572059528e6fcb2c334ac97dbf4bcfc18e026d5d1eff4",
+    "patch": "5424ea390d5df5958c9bbe8a335319409159ee7574728db821cf703c6157025f",
+    "name": "Umino",
+    "version": "Ocean",
+    "data": "UEFUQ0gACLUAAQIACL8ABQIJBQ4BAAqRAAVDCXUOAgAKwwAFZQkEDgIACvUAA0AJdAALJwAFgAmWDgQADkcAAaQADlMAAbQAKNkADQ4JcAkOCQAJfgkaCWQAKPYAxQl+CQQJCAkECX4BAAlMCVIJMgkACX4JCAkQCX4JAAl8CRIJfAkACTwJQglCCQAJfgkYCWYBAAl+CRAJfgkACWQJUglMAQAJPAlCCTwBAAl+CRAJfgkACT4JQAk+CQAJfgkICRAJfgkACTwJQglyAQAJfglSCUIJAAl+CRoJZAEACX4JQgk8AQAJfAkSCXwJAAl+CQgJEAl+CQAJfgkICRAJfgEACUwJUgkyAQAJfgkICRAJfgEACX4JCgkCCQAJfgkKCQIBACnAADYAewDvAIEAlgCeAKIAswC7AL8AzQDRANYOXQDwAOwJfglSCUIJAAl8CRIJfAkACX4JQAlAAQAAO9oAJg4eDlQP6Al+CVIJbAkACXwJEgl8CQAJAgl+CQIJAAkCCX4JAgEARU9G"
+  },
+  {
+    "build": "Angel-English",
+    "source": "ca00d3bfcf854cd6fc5a7d7dbf991f72cd5419a91cdd010f88d354e1bdccd2f2",
+    "output": "d52f004fc1e985b2ffd90efd4bc9468afdb231d57af9592d55436b1600b51cbf",
+    "patch": "47cf8da932c0f1bd9aa84af646d81b521db5775452d603c7d41da22c913f0d8d",
+    "name": "Angel",
+    "version": "Angelgotch",
+    "data": "UEFUQ0gAEPEAAf8AETcAASgAEUMAAf8AE68AATgAE7cAATgAOuEAD34JUglCCQAJfgkKCQIBAAA7YQAffgkKCQIJAAk8CUIJPAEACX4JGglkCQAJAgl+CQIBAAA7lwAHggmCCUQJOAA8gQAJAAl+CRoJZAkAADyTACMACQAJAAl+CRAJfgEACQAJPAlCCXIJAAl+CVIBQgkACQAJAAA8uwAZAAl+ARIJDAkACUIJfglCCQAJfgFSCUIJAAA9IQAPPglACT4JAAl+CQgJEAF+AD1BAA1+CQoJAgkACX4JCgkCAD1TAEsACX4JQgk8CQAJfgFSCUIJAAl+CVIJQgkACX4BQgk8CQAJTAlSCTIJAAkAAQAJAAkACQAJPAlCCUIJPAEACX4JBAkICRAJfgkACQAAPkMAJwAJPAlCCUIJAAl+ARAJfgkACTwJQgk8CQAJPAFCCUIJAAk8CUIJPEVPRg=="
+  }
+];
+const raw = b64 => Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
+async function hash(bytes) {
+  if (!globalThis.crypto?.subtle) throw Error('Open this page over HTTPS or locally in a modern browser to verify files.');
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2,'0')).join('');
+}
+async function translate(bytes) {
+  if (bytes.length !== 16384) throw Error('Choose a 16 KB (16,384-byte) Japanese ROM. Extract any ZIP archive first.');
+  const key = await hash(bytes);
+  const build = builds.find(b => b.source === key);
+  if (!build) {
+    if (builds.some(b => b.output === key)) throw Error('This is already an English build. Choose the original Japanese ROM.');
+    throw Error('This file does not match a supported Japanese release. Check the original dump and revision.');
+  }
+  const ips = raw(build.data);
+  if (await hash(ips) !== build.patch) throw Error('The IPS file failed verification. Reload the patcher.');
+  const result = bytes.slice();
+  const view = new DataView(ips.buffer);
+  // The embedded IPS files use literal records only.
+  let p = 5;
+  while (p < ips.length - 3) {
+    const offset = ips[p]*65536 + view.getUint16(p+1);
+    const count = view.getUint16(p+3);
+    p += 5;
+    if (!count || p+count > ips.length-3 || offset+count > result.length) throw Error('Invalid IPS data.');
+    result.set(ips.subarray(p,p+count),offset);
+    p += count;
+  }
+  if (await hash(result) !== build.output) throw Error('The English ROM failed verification. No file was saved.');
+  return {build, result};
+}
+const $ = id => document.getElementById(id);
+const link = bytes => URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+for (const b of builds) {
+  const row = document.createElement('div');
+  row.className='row';
+  const name=document.createElement('b'), version=document.createElement('span'), a=document.createElement('a');
+  name.textContent=b.name;
+  version.textContent=b.version;
+  a.textContent='IPS ↓';
+  a.setAttribute('aria-label','Download '+b.name+' IPS patch');
+  a.href=link(raw(b.data)); a.download=b.build+'.ips';
+  row.append(name,version,a); $('models').append(row);
+  const p=document.createElement('p'), code=document.createElement('code');
+  code.textContent=b.source; p.append(b.name+' ',code); $('hashes').append(p);
+}
+let busy=false, url;
+function clearResult(){
+  if(url) URL.revokeObjectURL(url);
+  url=null; $('save').removeAttribute('href');
+  $('save').hidden=$('reset').hidden=true;
+  $('choose').hidden=false; $('zone').classList.remove('bad');
+}
+async function processFiles(files) {
+  if(busy || !files.length) return;
+  clearResult(); busy=true; $('choose').disabled=true;
+  $('title').textContent='Checking ROM…'; $('description').textContent='Verifying the file and patch.';
+  try {
+    if(files.length!==1) throw Error('Choose one ROM at a time.');
+    const file=files[0];
+    if(file.size!==16384) throw Error('Expected a 16 KB (16,384-byte) ROM. Extract any ZIP archive first.');
+    const {build,result}=await translate(new Uint8Array(await file.arrayBuffer()));
+    url=link(result); $('save').href=url; $('save').download=build.build+'.bin';
+    $('title').textContent=build.name+' · English copy ready';
+    $('description').textContent=$('save').download+' · Verified';
+    $('choose').hidden=true; $('reset').hidden=$('save').hidden=false;
+    $('save').focus(); $('save').click();
+  } catch(e) {
+    $('zone').classList.add('bad'); $('title').textContent='Couldn’t patch this file';
+    $('description').textContent=e.message;
+  } finally {busy=false; $('choose').disabled=false; $('file').value='';}
+}
+$('choose').onclick=()=>$('file').click();
+$('file').onchange=()=>processFiles(Array.from($('file').files));
+$('reset').onclick=()=>{clearResult(); $('title').textContent='Drop a Japanese ROM here'; $('description').textContent='Choose an original 16 KB .bin file to download an English copy.'; $('choose').focus();};
+for(const type of ['dragover','drop']) document.addEventListener(type,e=>e.preventDefault());
+$('zone').ondragover=e=>{e.preventDefault();$('zone').classList.add('over');};
+$('zone').ondragleave=()=>$('zone').classList.remove('over');
+$('zone').ondrop=e=>{e.preventDefault();$('zone').classList.remove('over');processFiles(Array.from(e.dataTransfer.files));};
+</script>
+</body></html>
