@@ -49,13 +49,15 @@ h3{font-size:16px;margin:22px 0 8px}#hashes p{font-weight:600}code{display:block
 footer{font-size:13px;color:#59615e;margin-top:26px}
 footer a{white-space:nowrap}
 @media(max-width:640px){main{padding:0 17px 24px}.hero{padding:30px 0 24px}.panel{padding:10px}#zone{padding:22px 10px}h2{font-size:21px}.row{gap:6px}.row b{min-width:69px}.row span{font-size:13px}.privacy{margin:12px 5px 4px}footer{flex-wrap:wrap}.tag{font-size:clamp(12px,3.4vw,15px);margin-top:12px}h1{font-size:clamp(40px,13vw,72px)}h1 span{font-size:clamp(16px,5vw,26px)}}
+.tag span{white-space:nowrap}
+@media(max-width:640px){.tag span{display:block}.divider{display:none}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}.row a{grid-column:2;grid-row:1/3;padding:12px 4px}.row span{grid-column:1}}
 </style>
 </head>
 <body>
 <main>
 <div class="hero">
 <h1>Tamagotchi<span>Japanese to English ROM Patcher</span></h1>
-<p class="tag">Morino <b>/</b> Umino <b>/</b> Angel</p>
+<p class="tag"><span>Angel <b>/</b> Morino <b>/</b> Umino</span><b class="divider"> / </b><span>Mothra <b>/</b> Genjintch <b>/</b> TamaOtch</span></p>
 </div>
 <div class="panel"><div id="zone">
 <div role="status" aria-live="polite" aria-atomic="true"><h2 id="title">Drop a Japanese ROM here</h2>
@@ -71,7 +73,7 @@ footer a{white-space:nowrap}
 <details><summary>Which files work?</summary><p>Use the unmodified Japanese dump of one of these models. The patcher identifies the file by its SHA-256 checksum, regardless of its name. Extract ZIP files first.</p><p>For manual patching, download the matching IPS file above and apply it once with an IPS utility.</p><h3>SHA-256 checksums for Japanese ROMs</h3><div id="hashes"></div></details></section>
 <section class="project" aria-label="Project details">
 <a href="https://github.com/no-carrier/tamagotchi-english-patches">View the project on GitHub ↗</a>
-<p>Compare Japanese and English screenshots for all three models, download the IPS patches, and see how the translations were made.</p>
+<p>Compare Japanese and English screenshots for all six models, download the IPS patches, and see how the translations were made.</p>
 </section>
 <footer><span>Unaffiliated with Bandai.</span><a href="https://www.no-carrier.com/">NO CARRIER ↗</a></footer>
 </main>
@@ -79,31 +81,58 @@ footer a{white-space:nowrap}
 'use strict';
 const builds = [
   {
+    "build": "Angel-English",
+    "source": "ca00d3bfcf854cd6fc5a7d7dbf991f72cd5419a91cdd010f88d354e1bdccd2f2",
+    "output": "198f924e2425412a2cc1d1bfbc150c0467a27fdbed9d6e03639c6cba3b23a60e",
+    "patch": "2fb2e40ff5fe56f21b1ebf95e69893116522768d2356a6df0ec86722bce31c09",
+    "name": "Angel",
+    "version": "Angelgotch",
+    "data": "UEFUQ0gAEPEAAf8AETcAASgAEUMAAf8AE68AATgAE7cAATgAOuEAD34JUglCCQAJfgkKCQIBAAA7YQAffgkKCQIJAAk8CUIJPAEACX4JGglkCQAJAgl+CQIBAAA7kwAdDglwCQ4JAAl+CRoBZAl8CRIJfAkACX4JEgkMAQAAPIEACQAJDglwCQ4JAAA8kwBBAAkACQAJfgkQCX4BAAkACTwJQglyCQAJfgkaAWQJAAkACQAJAAkACQAJfgESCQwJAAlCCX4JQgkACX4BUglCCQAAPSEADz4JQAk+CQAJfgkICRABfgA9QQBdfgkKCQIJAAl+CQoJAgEACQAJAAl+CUIJPAkACX4BUglCCQAJfglSCUIJAAl+AUIJPAkACUwJUgkyCQAJAAEACQAJAAkACTwJQglCCTwBAAl+CQQJCAkQCX4JAAkAAD5DACkACTwJQglCCQAJfAESCXwJAAl+CQgJEAl+CQABfglCCTwJAAkOCXAJDkVPRg=="
+  },
+  {
     "build": "Morino-English",
     "source": "a956dcf287a58396f60332434184e10099e257f83610368bc8ab24d59a9d0d7e",
-    "output": "820bf91e0bbba8e5a7557f5a1957b279f9f54fe41bba5340490f130a7155db0c",
-    "patch": "904bbbf0cdb6ca0a6964d2a4e56f7bf9537fbbc99a5e9a01068d4d56bce0f334",
+    "output": "7cc5dc15fb67181452230d697c8a996b46f02e3072200a45fb199e85a35f50c0",
+    "patch": "77579e586f605f4b9c6688d71fa65d9f26ca2296f5328e6176124b3e1f21c19c",
     "name": "Morino",
     "version": "Forest",
-    "data": "UEFUQ0gAEWUAAykJKgARbwAHKwktCS0JLAATtwADLQkuABO/AAMtCS8APIEAfX4JEAl+CQAJPglACT4BAAl+CQgJEAl+CQAJPAlCAXIJAAl+CUoJQgkACX4JGgFkCQAJAAl+CQQJCAkECX4BAAkACX4JQglCCUIJPAkAAQAJAAkACTwJQglCCTwJAAEACX4JBAkICRAJfgkACQABAAl+CQoJAgkACX4JCgkCAD1jAC0ACQAJTAlSCVIJMgEACUIJfglCCQAJYglSCUoBRgkACX4JUglSCUIJAAkAAQAAPhMADQ4JcAkOCQAJfgkaAWRFT0Y="
+    "data": "UEFUQ0gAESMABTcJOAn/ABFlAAMpCSoAEW8ABysJLAk2Cf8AE7cACy0JLgn/Cf8JLQkvADyBAH1+CRAJfgkACT4JQAk+AQAJfgkICRAJfgkACTwJQgFyCQAJfgkaCWQJAAkOCXABDgkACQAJfgkQCX4JAAl8ARIJfAkACX4JEgkMCQAJfgESCQAJAAk8CUIJQgk8CQABAAl+CQQJCAkQCX4JAAkAAQAJfgkKCQIJAAl+CQoJAgA9YQAvDAkACQ4JcAkOCQAJAAEACQAJTAlSCTIJAAl+CQABYglSCUoJRgkACX4JUglCAQAAPhMADQ4JcAkOCQAJfgkaAWRFT0Y="
   },
   {
     "build": "Umino-English",
     "source": "9142d58924afe0e122b446c605157f5ba99826c546daf949ebc57438384f9342",
-    "output": "f7e219044a1b201126c572059528e6fcb2c334ac97dbf4bcfc18e026d5d1eff4",
-    "patch": "5424ea390d5df5958c9bbe8a335319409159ee7574728db821cf703c6157025f",
+    "output": "4906212f95a490a3d0708c3e2486fe1a306fe28c8b3ab950f7b3f0fc10a00da5",
+    "patch": "4a7c75fc065dc4a2d2277e0a72838c0cb1119db632c9e0429d7394d59988b0ab",
     "name": "Umino",
     "version": "Ocean",
-    "data": "UEFUQ0gACLUAAQIACL8ABQIJBQ4BAAqRAAVDCXUOAgAKwwAFZQkEDgIACvUAA0AJdAALJwAFgAmWDgQADkcAAaQADlMAAbQAKNkADQ4JcAkOCQAJfgkaCWQAKPYAxQl+CQQJCAkECX4BAAlMCVIJMgkACX4JCAkQCX4JAAl8CRIJfAkACTwJQglCCQAJfgkYCWYBAAl+CRAJfgkACWQJUglMAQAJPAlCCTwBAAl+CRAJfgkACT4JQAk+CQAJfgkICRAJfgkACTwJQglyAQAJfglSCUIJAAl+CRoJZAEACX4JQgk8AQAJfAkSCXwJAAl+CQgJEAl+CQAJfgkICRAJfgEACUwJUgkyAQAJfgkICRAJfgEACX4JCgkCCQAJfgkKCQIBACnAADYAewDvAIEAlgCeAKIAswC7AL8AzQDRANYOXQDwAOwJfglSCUIJAAl8CRIJfAkACX4JQAlAAQAAO9oAJg4eDlQP6Al+CVIJbAkACXwJEgl8CQAJAgl+CQIJAAkCCX4JAgEARU9G"
+    "data": "UEFUQ0gACLEABQAJAg4BAAi/AAUBCQUOAQAKkQAFAgl1DgEACsMABQQJBA4BAAr1AANlCXYACycAA2gJCQAORwABowAOUwABswAecQABbAAgKAAICXwJEgl8AQAAI+oAFgl+CQoJAgkACX4JCgECCX4JCAkQAX4AKNkADQ4JcAkOCQAJfgkaCWQAKPYBAgl+CQQJCAkECX4JAAl+CVIJQgkABRQJfgFADl8E/Al+CQgJEAl+CQAFFA5cBPwJfgkYAWYJPAlCCVIJIglcCQAOWAT8BRQJfglACUAJAAl+CQAJAgl+CQIJAAkOCXABDgk8CUIJPAEACX4JEAl+CQAOWAT8CX4JCAkQCX4JAAk8CUIJcgkACX4JGglkCQAJDglwAQ4JfgkQCX4JAAl8CRIJfAEACX4JEgkMAQAJfglCCTwJAAl+CQAOXwT8DlwE/Al+AQAOUQD1CYQAewCIAJUAqwCvAMUAzQDCANEA7gD6AN0OXQDwCX4JQAkACX4JAAl+CQIJfAkACX4JUgFCDlEA/AAx+AAICT4JQAk+AQAAOfgACAk8CUIJQgEAADvaACYOHg5UD+gJfglSCWwJAAl8CRIJfAkACQIJfgkCCQAJAgl+CQIBAAA/+AAICUwJUgkyAQBFT0Y="
   },
   {
-    "build": "Angel-English",
-    "source": "ca00d3bfcf854cd6fc5a7d7dbf991f72cd5419a91cdd010f88d354e1bdccd2f2",
-    "output": "d52f004fc1e985b2ffd90efd4bc9468afdb231d57af9592d55436b1600b51cbf",
-    "patch": "47cf8da932c0f1bd9aa84af646d81b521db5775452d603c7d41da22c913f0d8d",
-    "name": "Angel",
-    "version": "Angelgotch",
-    "data": "UEFUQ0gAEPEAAf8AETcAASgAEUMAAf8AE68AATgAE7cAATgAOuEAD34JUglCCQAJfgkKCQIBAAA7YQAffgkKCQIJAAk8CUIJPAEACX4JGglkCQAJAgl+CQIBAAA7lwAHggmCCUQJOAA8gQAJAAl+CRoJZAkAADyTACMACQAJAAl+CRAJfgEACQAJPAlCCXIJAAl+CVIBQgkACQAJAAA8uwAZAAl+ARIJDAkACUIJfglCCQAJfgFSCUIJAAA9IQAPPglACT4JAAl+CQgJEAF+AD1BAA1+CQoJAgkACX4JCgkCAD1TAEsACX4JQgk8CQAJfgFSCUIJAAl+CVIJQgkACX4BQgk8CQAJTAlSCTIJAAkAAQAJAAkACQAJPAlCCUIJPAEACX4JBAkICRAJfgkACQAAPkMAJwAJPAlCCUIJAAl+ARAJfgkACTwJQgk8CQAJPAFCCUIJAAk8CUIJPEVPRg=="
+    "build": "Mothra-English",
+    "source": "d90e8e2081e1fe44528a0d23a45e6542320c96a6574e5d5f8448f88a97f75a30",
+    "output": "c2a78498b53ad8fd5a1482685c51c790b7cb6166ea2e36a83ef60cc8fb8a4db9",
+    "patch": "8611ccc503aa49bdf945a26092a7fe22eaca3b6c7de5b585cb94074bac76bad4",
+    "name": "Mothra",
+    "version": "Japanese edition",
+    "data": "UEFUQ0gACKMAATAACN8ACQAJfglCCTwJAAAJGQABHAAWCQDjfgkQCX4JAAk+CUAJPgkACX4JCAkQCX4JAAk8CUIJcgkACX4JGglkCQAJDglwAQ4LAgl+CRAJfgkACXwJEgl8CQAJfgkSCQwJAAl+CRIJDAkACQ4JcAEOCwIJIAlACT4JAAk+CUAJPgkACUwJUgkyCQAJAgl+CQIJAAlCCX4JQgkACTwJQglCCQAJfglSAUILUAlMCVIJMgkACX4JCAkQCX4JAAl8CRIJfAkACTwJQglCCQAJfgkYAWYLUgk8CUIJPAkACX4JCgkCCQAJfgkKCQILEgk8CUIJPAkACX4JCAkQAX4AH5sAK34JBAkICQQJfgkACX4JUglCCQAJfAkSCXwJAAl+CUAJQAkACQAJAAkAAQAAP7MAH34JUglsCQAJfAkSCXwJAAkCCX4JAgkACQIJfgkCCQBFT0Y="
+  },
+  {
+    "build": "Genjintch-English",
+    "source": "95d9dfe5cc3acbb84b555f3ff12e906caf838d19621106b9158af08b1b33471d",
+    "output": "1b9796df9f252233c6d589ac27a8b7846a3fb8bfc6f13830661b97bac46c7175",
+    "patch": "dafc6dccf8e359a389adbac7b03625087bf917046995822815c43f0c758bba44",
+    "name": "Genjintch",
+    "version": "Japanese edition",
+    "data": "UEFUQ0gACJ0AATAACLMADX4JEAloCQAJmAmkCXwACN8ACQAJfglCCTwJAAAJGQABHAAJKQABSAAJkQABXQAWCQDbfgkQCX4JAAk+CUAJPgkACX4JCAkQCX4JAAk8CUIJcgkACX4JGglkCQAJDglwAQ4LAgl+CRAJfgkACXwJEgl8CQAJfgkSCQwJAAl+CRIJDAkACQ4JcAEOCwIJfglSCUIJAAkeCWAJHgkACTwJQgk8CQAJfglACUAJAAkeCWAJHgkACX4JUgFCC1AJTAlSCTIJAAl+CQgJEAl+CQAJfAkSCXwJAAk8CUIJQgkACX4JGAFmC1IJPAlCCTwJAAl+CQoJAgkACX4JCgkCCxIJPAlCCTwJAAl+CQgJEAF+AB+bACl+CQQJCAkECX4JAAl+CVIJQgkACXwJEgl8CQAJfglACUAJAAkACQABAAA/2wAffglSCWwJAAl8CRIJfAkACQIJfgkCCQAJAgl+CQIJAEVPRg=="
+  },
+  {
+    "name": "TamaOtch",
+    "build": "TamaOtch-English",
+    "version": "Japanese edition",
+    "source": "b4eecf69ef28de62c4b4270c5773f229e1ba9591cfd6669f2d14e0adbd8e7481",
+    "patch": "c2b940224007ae20b6138d31cb12c2dc1be86067bb072c563ff79ea3bc2771f1",
+    "output": "72674923abe9678a8f2b1d74c480f647a7ac68bae7bb814a4099aa2d8c34c89d",
+    "data": "UEFUQ0gAEVUAAZkAEV0AA/cOFgARZQAD/A4WACLbAAG9ACLnAAHJACMHAAHOACMTAAHfACO5AAlbBK8LkA5bBLEAI8sAAecAI9EAAesAI9sAB+sLkA5WBPMAKMsAAc4ALQEA/X4JEAl+AQAJfgkICRAJfgEACX4JGglkAQAJDglwCQ4BAAl8CRIJfAEACX4JEgkMAQAJfglCCTwBAAl+AQAJTAlSCTIBAAk8CUIJQgEACQIJfgkCAQAJQgl+CUIBAAl+CVIJQgEACX4JBAkICQQJfgEACX4JQAlAAQAEgAk+CUAJPgkABIQJPAlCCXIJAASJAI0EgASRBJUElQCNBJkEnQSfBKMEnQSVCX4JQAkABJ0JfgkCCXwJAAl+CVIBQgSVBIkEkQSjBKcEqwSjAK8EswSvBJEAuQSfBIQEkQSjCX4JGAlmAQAEswSRBKsAuQSZBJEEhASjAK8EkQSjAKcALwIArgl8CRIJfAEACX4JQgk8AQAJQgl+CUIBAAl+CRoJZAEACX4JUglCAQAJPAlCCTwBAASBBIUJEAkQCQAJfglACUAJAASJCX4JUglsAQAEjQSRCQIJfgkCCQAEiQSNBJEAhQkACT4JQAkwCUAJPgkACX4JEAl+CQAElQVWBIEEjQCRCQ4JcAkOCQAElQk+CUAJPgkACQQJUgkMAQAEpwuABPAE+ATwAPgEsQ9eCgQAwQAxdQANDglwCQ4JAAl+CRoJZAA3KQBhEAS4BLQEtAl+CUIJPAkAC4AJfgkECQgJBAl+CQAEtAl+CRoJZAkABLwJQgl+CUIJAAS8ALgEtAC8BLQEwQDBCTwJQgk8AQAJPAlCCXIBAAl+CQgJEAl+AQAJfgkKCQIBAAA50wAffglSCWwJAAl8CRIJfAkACQIJfgkCCQAJAgl+CQIBAAA7YwAB1AA7bwAB1EVPRg=="
   }
 ];
 const raw = b64 => Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
@@ -122,6 +151,7 @@ async function translate(bytes) {
   }
   const ips = raw(build.data);
   if (await hash(ips) !== build.patch) throw Error('The IPS file failed verification. Reload the patcher.');
+  if (String.fromCharCode(...ips.slice(0,5))!=='PATCH' || String.fromCharCode(...ips.slice(-3))!=='EOF') throw Error('Invalid IPS file.');
   const result = bytes.slice();
   const view = new DataView(ips.buffer);
   // The embedded IPS files use literal records only.
@@ -134,6 +164,7 @@ async function translate(bytes) {
     result.set(ips.subarray(p,p+count),offset);
     p += count;
   }
+  if (p!==ips.length-3) throw Error('Invalid IPS length.');
   if (await hash(result) !== build.output) throw Error('The English ROM failed verification. No file was saved.');
   return {build, result};
 }
