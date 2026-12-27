@@ -57,7 +57,7 @@ footer a{white-space:nowrap}
 <main>
 <div class="hero">
 <h1>Tamagotchi<span>Japanese to English ROM Patcher</span></h1>
-<p class="tag"><span>Angel <b>/</b> Morino <b>/</b> Umino</span><b class="divider"> / </b><span>Mothra <b>/</b> Genjintch <b>/</b> TamaOtch</span></p>
+<p class="tag"><span>Angel <b>/</b> Morino <b>/</b> Umino</span><b class="divider"> / </b><span>Mothra <b>/</b> Genjintch <b>/</b> TamaOtch</span><b class="divider"> / </b><span>Yasashii</span></p>
 </div>
 <div class="panel"><div id="zone">
 <div role="status" aria-live="polite" aria-atomic="true"><h2 id="title">Drop a Japanese ROM here</h2>
@@ -73,7 +73,7 @@ footer a{white-space:nowrap}
 <details><summary>Which files work?</summary><p>Use the unmodified Japanese dump of one of these models. The patcher identifies the file by its SHA-256 checksum, regardless of its name. Extract ZIP files first.</p><p>For manual patching, download the matching IPS file above and apply it once with an IPS utility.</p><h3>SHA-256 checksums for Japanese ROMs</h3><div id="hashes"></div></details></section>
 <section class="project" aria-label="Project details">
 <a href="https://github.com/no-carrier/tamagotchi-english-patches">View the project on GitHub ↗</a>
-<p>Compare Japanese and English screenshots for all six models, download the IPS patches, and see how the translations were made.</p>
+<p>Compare Japanese and English screenshots for the released models, download the IPS patches, and see how the translations were made.</p>
 </section>
 <footer><span>Unaffiliated with Bandai.</span><a href="https://www.no-carrier.com/">NO CARRIER ↗</a></footer>
 </main>
@@ -133,6 +133,15 @@ const builds = [
     "patch": "c2b940224007ae20b6138d31cb12c2dc1be86067bb072c563ff79ea3bc2771f1",
     "output": "72674923abe9678a8f2b1d74c480f647a7ac68bae7bb814a4099aa2d8c34c89d",
     "data": "UEFUQ0gAEVUAAZkAEV0AA/cOFgARZQAD/A4WACLbAAG9ACLnAAHJACMHAAHOACMTAAHfACO5AAlbBK8LkA5bBLEAI8sAAecAI9EAAesAI9sAB+sLkA5WBPMAKMsAAc4ALQEA/X4JEAl+AQAJfgkICRAJfgEACX4JGglkAQAJDglwCQ4BAAl8CRIJfAEACX4JEgkMAQAJfglCCTwBAAl+AQAJTAlSCTIBAAk8CUIJQgEACQIJfgkCAQAJQgl+CUIBAAl+CVIJQgEACX4JBAkICQQJfgEACX4JQAlAAQAEgAk+CUAJPgkABIQJPAlCCXIJAASJAI0EgASRBJUElQCNBJkEnQSfBKMEnQSVCX4JQAkABJ0JfgkCCXwJAAl+CVIBQgSVBIkEkQSjBKcEqwSjAK8EswSvBJEAuQSfBIQEkQSjCX4JGAlmAQAEswSRBKsAuQSZBJEEhASjAK8EkQSjAKcALwIArgl8CRIJfAEACX4JQgk8AQAJQgl+CUIBAAl+CRoJZAEACX4JUglCAQAJPAlCCTwBAASBBIUJEAkQCQAJfglACUAJAASJCX4JUglsAQAEjQSRCQIJfgkCCQAEiQSNBJEAhQkACT4JQAkwCUAJPgkACX4JEAl+CQAElQVWBIEEjQCRCQ4JcAkOCQAElQk+CUAJPgkACQQJUgkMAQAEpwuABPAE+ATwAPgEsQ9eCgQAwQAxdQANDglwCQ4JAAl+CRoJZAA3KQBhEAS4BLQEtAl+CUIJPAkAC4AJfgkECQgJBAl+CQAEtAl+CRoJZAkABLwJQgl+CUIJAAS8ALgEtAC8BLQEwQDBCTwJQgk8AQAJPAlCCXIBAAl+CQgJEAl+AQAJfgkKCQIBAAA50wAffglSCWwJAAl8CRIJfAkACQIJfgkCCQAJAgl+CQIBAAA7YwAB1AA7bwAB1EVPRg=="
+  },
+  {
+    "name": "Yasashii",
+    "build": "Yasashii-English",
+    "version": "Japanese edition",
+    "source": "6722497ff4ce7c12fb380da31a067485ad8e42e0de156d770e426c9059d5eb6c",
+    "patch": "a7a503aecae086c91ee3aafcd23ae16eac085431a02b22dc3cc754585a3dcf8d",
+    "output": "0b6d5db950a386f425da9bc634d0521c91774ad3579969f22756b47095f34883",
+    "data": "UEFUQ0gAExcAH34JSgk2CQAJPglICT4JAAlACX4JQAkACUAJfglACQAAGY8AVQAJPAlCCU4JAAk+CUgJPgkACX4JIAkQCSAJfgkACX4JSglCCQAJAAuSCQAJMglKCUwJAAl+CRAJCAl+CQAJPglICT4JAAk8CUIJQgkACX4JGAlmCQAAI3MAGwAJfglKCTYJAAlwCQ4JcAkACX4JSglCCQABAAAkcwARAA5VAN4JAQkBCX4JCAl+AQAAJJ8AZQAJAAkACQAJAAl+CQgJfgkACT4JSAk+CQAJfglICTAJAAl+CUgJMAkACXAJDglwCQAJAAkACQABAAsIBD4JfAkCCXwJAAl+CRAJCAl+CQAJPAlCCU4JAAl+CVgJJgkACXAJDgFwACUrAA1wCQ4JcAkACX4JWAEmACu8AEAJfglCCTwJAAl+CQAJMglKCUwJAAk8CUIJQgkACX4JAAl+CUgJMAkACX4JAgkACX4JAAl+CUAJPgkACX4JSgFCRU9G"
   }
 ];
 const raw = b64 => Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
